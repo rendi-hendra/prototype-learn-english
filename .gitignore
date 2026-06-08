@@ -1,0 +1,33 @@
+# Virtual Environment Python
+backend/.venv/
+.venv/
+venv/
+ENV/
+
+# Python Cache & Compiled Files
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment Variables (Sangat penting agar API Key tidak ter-upload ke Git)
+backend/.env
+.env
+
+# Node.js (untuk frontend nanti)
+**/node_modules/
+**/dist/
+**/.next/
+**/out/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS Files
+.DS_Store
+Thumbs.db
