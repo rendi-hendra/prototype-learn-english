@@ -1,6 +1,14 @@
+import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1.translator import router as translator_router
+
+# Setup Logging
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+)
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Learn English API",
@@ -22,6 +30,7 @@ app.include_router(translator_router, prefix="/api/v1", tags=["Translator"])
 
 @app.get("/")
 def read_root():
+    logger.info("Root endpoint accessed")
     return {
         "message": "Welcome to Learn English API",
         "docs": "/docs"

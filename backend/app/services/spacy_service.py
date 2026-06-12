@@ -25,6 +25,9 @@ class SpacyService:
         doc = self.nlp(text)
         analysis = []
         for token in doc:
+            # Filter out punctuation, spaces, and symbols
+            if token.is_punct or token.is_space or token.pos_ in ["SYM", "X"]:
+                continue
             analysis.append({
                 "index": token.i,
                 "text": token.text,
